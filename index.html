@@ -5,161 +5,291 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0754B5">
-<meta name="description" content="TESTORA - A smarter way for teachers to create MCQ tests and for students to take exams online.">
-<title>TESTORA - Smart Examination Platform</title>
+<meta name="description" content="TESTORA is a smart examination platform for teachers and students. Create MCQ tests, import PDF questions and manage examinations easily.">
+<title>TESTORA | Smart Examination Platform</title>
 
 <style>
 :root {
-  --blue:#0754B5;
-  --orange:#FF9800;
-  --dark:#10213b;
-  --light:#f5f8ff;
+  --blue: #0754B5;
+  --orange: #FF9800;
+  --dark: #10213b;
+  --light: #f5f8ff;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
   font-family:Arial,Helvetica,sans-serif;
   color:var(--dark);
-  background:white;
+  background:#fff;
   line-height:1.6;
 }
-a{text-decoration:none;color:inherit}
-.container{width:min(1120px,90%);margin:auto}
-header{
-  position:sticky;top:0;z-index:100;
-  background:rgba(255,255,255,.96);
+a { text-decoration:none; color:inherit; }
+.container { width:min(1120px,90%); margin:auto; }
+
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(255,255,255,.97);
   border-bottom:1px solid #e8edf5;
 }
-nav{
-  min-height:76px;display:flex;
-  align-items:center;justify-content:space-between;
+nav {
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
   gap:20px;
 }
-.brand{display:flex;align-items:center;gap:10px}
-.brand img{width:48px;height:48px;object-fit:contain;border-radius:10px}
-.brand strong{font-size:25px;color:var(--blue);letter-spacing:1px}
-.navlinks{display:flex;gap:27px;align-items:center;font-size:14px;font-weight:600}
-.navlinks a:hover{color:var(--blue)}
-.btn{
-  display:inline-block;padding:13px 23px;
-  background:var(--blue);color:white;
-  border-radius:9px;font-weight:700;
-  transition:.2s;border:0;cursor:pointer;
+.brand { display:flex; align-items:center; gap:10px; }
+.brand img {
+  width:48px;
+  height:48px;
+  object-fit:contain;
+  border-radius:10px;
 }
-.btn:hover{background:#03418f;transform:translateY(-2px)}
-.btn-orange{background:var(--orange);color:#17233b}
-.btn-orange:hover{background:#e88900}
-.hero{
+.brand strong {
+  font-size:25px;
+  color:var(--blue);
+  letter-spacing:1px;
+}
+.navlinks {
+  display:flex;
+  gap:27px;
+  align-items:center;
+  font-size:14px;
+  font-weight:600;
+}
+.navlinks a:hover { color:var(--blue); }
+
+.btn {
+  display:inline-block;
+  padding:13px 23px;
+  background:var(--blue);
+  color:white;
+  border-radius:9px;
+  font-weight:700;
+  transition:.2s;
+  border:0;
+  cursor:pointer;
+  text-align:center;
+}
+.btn:hover {
+  background:#03418f;
+  transform:translateY(-2px);
+}
+.btn-orange { background:var(--orange); color:#17233b; }
+.btn-orange:hover { background:#e88900; }
+
+.hero {
   background:linear-gradient(135deg,#f1f6ff,#fff 65%);
-  padding:90px 0 85px;overflow:hidden;
+  padding:90px 0 85px;
+  overflow:hidden;
 }
-.hero-grid{
-  display:grid;grid-template-columns:1.1fr .9fr;
-  gap:55px;align-items:center;
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:55px;
+  align-items:center;
 }
-.tag{
-  display:inline-block;background:#e5efff;color:var(--blue);
-  padding:7px 14px;border-radius:30px;
-  font-size:13px;font-weight:700;margin-bottom:20px;
+.tag {
+  display:inline-block;
+  background:#e5efff;
+  color:var(--blue);
+  padding:7px 14px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:20px;
 }
-h1{font-size:clamp(42px,5.5vw,66px);line-height:1.12;margin-bottom:22px}
-h1 span{color:var(--blue)}
-.hero p{font-size:18px;color:#58677c;max-width:550px;margin-bottom:30px}
-.hero-actions{display:flex;gap:13px;flex-wrap:wrap}
-.hero-art{
-  min-height:350px;border-radius:28px;
+h1 {
+  font-size:clamp(42px,5.5vw,66px);
+  line-height:1.12;
+  margin-bottom:22px;
+}
+h1 span { color:var(--blue); }
+.hero p {
+  font-size:18px;
+  color:#58677c;
+  max-width:550px;
+  margin-bottom:30px;
+}
+.hero-actions { display:flex; gap:13px; flex-wrap:wrap; }
+
+.hero-art {
+  min-height:350px;
+  border-radius:28px;
   background:linear-gradient(145deg,#0754B5,#1233a8 65%,#7138dc);
-  display:flex;align-items:center;justify-content:center;
-  padding:35px;position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:35px;
+  position:relative;
   box-shadow:0 25px 60px #0754b52b;
 }
-.hero-art img{
-  width:min(230px,70%);aspect-ratio:1;
-  object-fit:contain;border-radius:28px;
+.hero-art img {
+  width:min(230px,70%);
+  aspect-ratio:1;
+  object-fit:contain;
+  border-radius:28px;
   box-shadow:0 15px 40px #0003;
 }
-.float-card{
-  position:absolute;background:white;padding:13px 18px;
-  border-radius:13px;box-shadow:0 10px 30px #0002;
-  font-size:13px;font-weight:700;
+.float-card {
+  position:absolute;
+  background:white;
+  padding:13px 18px;
+  border-radius:13px;
+  box-shadow:0 10px 30px #0002;
+  font-size:13px;
+  font-weight:700;
 }
-.float-one{top:25px;left:-15px}
-.float-two{bottom:25px;right:-15px}
-section{padding:78px 0}
-.section-title{text-align:center;margin-bottom:45px}
-.section-title h2{font-size:36px;margin-bottom:10px}
-.section-title p{color:#6b7789}
-.features{background:var(--light)}
-.feature-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+.float-one { top:25px; left:-15px; }
+.float-two { bottom:25px; right:-15px; }
+
+section { padding:78px 0; }
+.section-title {
+  text-align:center;
+  margin-bottom:45px;
 }
-.feature-card{
-  background:white;padding:27px;border-radius:17px;
-  border:1px solid #e8edf5;transition:.2s;
+.section-title h2 {
+  font-size:36px;
+  margin-bottom:10px;
 }
-.feature-card:hover{transform:translateY(-5px);box-shadow:0 14px 35px #0754b510}
-.feature-icon{
-  width:52px;height:52px;border-radius:13px;
-  display:grid;place-items:center;
-  background:#eaf2ff;color:var(--blue);
-  font-size:25px;margin-bottom:18px;
+.section-title p { color:#6b7789; }
+
+.features { background:var(--light); }
+.feature-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
 }
-.feature-card h3{font-size:19px;margin-bottom:9px}
-.feature-card p{color:#6b7789;font-size:14px}
-.steps{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:25px;
+.feature-card {
+  background:white;
+  padding:27px;
+  border-radius:17px;
+  border:1px solid #e8edf5;
+  transition:.2s;
 }
-.step{text-align:center;padding:20px}
-.step-number{
-  width:55px;height:55px;border-radius:50%;
-  display:grid;place-items:center;margin:0 auto 18px;
-  background:var(--blue);color:white;font-size:22px;font-weight:bold;
+.feature-card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 14px 35px #0754b510;
 }
-.step h3{margin-bottom:8px}
-.step p{color:#6b7789;font-size:14px}
-.audience{background:#f7f9fd}
-.audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
-.audience-card{
-  background:white;padding:35px;border-radius:18px;
+.feature-icon {
+  width:52px;
+  height:52px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  background:#eaf2ff;
+  color:var(--blue);
+  font-size:25px;
+  margin-bottom:18px;
+}
+.feature-card h3 { font-size:19px; margin-bottom:9px; }
+.feature-card p { color:#6b7789; font-size:14px; }
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+.step { text-align:center; padding:20px; }
+.step-number {
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  margin:0 auto 18px;
+  background:var(--blue);
+  color:white;
+  font-size:22px;
+  font-weight:bold;
+}
+.step h3 { margin-bottom:8px; }
+.step p { color:#6b7789; font-size:14px; }
+
+.audience { background:#f7f9fd; }
+.audience-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+.audience-card {
+  background:white;
+  padding:35px;
+  border-radius:18px;
   border:1px solid #e5eaf3;
 }
-.audience-card h3{font-size:23px;color:var(--blue);margin-bottom:13px}
-.audience-card p{color:#68768a}
-.download{
+.audience-card h3 {
+  font-size:23px;
+  color:var(--blue);
+  margin-bottom:13px;
+}
+.audience-card p { color:#68768a; }
+
+.download {
   background:linear-gradient(120deg,#0754B5,#1733a0);
-  color:white;text-align:center;padding:75px 20px;
+  color:white;
+  text-align:center;
+  padding:75px 20px;
 }
-.download h2{font-size:36px;margin-bottom:13px}
-.download p{color:#dce8ff;margin-bottom:25px}
-.download .btn{background:var(--orange);color:#17233b}
-footer{background:#101d32;color:#c5d0df;padding:35px 0}
-.footer-inner{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:20px;flex-wrap:wrap;
+.download h2 { font-size:36px; margin-bottom:13px; }
+.download p { color:#dce8ff; margin-bottom:25px; }
+.download .btn {
+  background:var(--orange);
+  color:#17233b;
 }
-.footer-brand{display:flex;align-items:center;gap:10px}
-.footer-brand img{width:38px;height:38px;object-fit:contain}
-.footer-brand strong{color:white;font-size:20px}
-.footer-links{display:flex;gap:20px;flex-wrap:wrap;font-size:13px}
-.footer-links a:hover{color:white}
-.copyright{
-  text-align:center;border-top:1px solid #ffffff20;
-  margin-top:25px;padding-top:20px;font-size:12px;color:#9baac0;
+.download .btn:hover { background:#ffad28; }
+
+footer {
+  background:#101d32;
+  color:#c5d0df;
+  padding:35px 0;
 }
-@media(max-width:800px){
-  .navlinks{display:none}
-  .hero{padding:60px 0}
-  .hero-grid{grid-template-columns:1fr;gap:45px}
-  .hero-art{min-height:290px;margin:0 12px}
-  .feature-grid{grid-template-columns:1fr 1fr}
-  .steps{grid-template-columns:1fr}
-  .audience-grid{grid-template-columns:1fr}
+.footer-inner {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
 }
-@media(max-width:520px){
-  .feature-grid{grid-template-columns:1fr}
-  .section-title h2,.download h2{font-size:29px}
-  .brand strong{font-size:21px}
-  .hero p{font-size:16px}
+.footer-brand { display:flex; align-items:center; gap:10px; }
+.footer-brand img {
+  width:38px;
+  height:38px;
+  object-fit:contain;
+}
+.footer-brand strong { color:white; font-size:20px; }
+.footer-links {
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  font-size:13px;
+}
+.footer-links a:hover { color:white; }
+.copyright {
+  text-align:center;
+  border-top:1px solid #ffffff20;
+  margin-top:25px;
+  padding-top:20px;
+  font-size:12px;
+  color:#9baac0;
+}
+
+@media(max-width:800px) {
+  .navlinks { display:none; }
+  .hero { padding:60px 0; }
+  .hero-grid { grid-template-columns:1fr; gap:45px; }
+  .hero-art { min-height:290px; margin:0 12px; }
+  .feature-grid { grid-template-columns:1fr 1fr; }
+  .steps { grid-template-columns:1fr; }
+  .audience-grid { grid-template-columns:1fr; }
+}
+@media(max-width:520px) {
+  .feature-grid { grid-template-columns:1fr; }
+  .section-title h2,.download h2 { font-size:29px; }
+  .brand strong { font-size:21px; }
+  .hero p { font-size:16px; }
 }
 </style>
 </head>
@@ -167,167 +297,194 @@ footer{background:#101d32;color:#c5d0df;padding:35px 0}
 <body>
 
 <header>
-  <div class="container">
-    <nav>
-      <a class="brand" href="#home">
-        <img src="testora-logo.webp.png" alt="TESTORA Logo">
-        <strong>TESTORA</strong>
-      </a>
-      <div class="navlinks">
-        <a href="#home">Home</a>
-        <a href="#features">Features</a>
-        <a href="#how">How It Works</a>
-        <a href="#about">About</a>
-        <a href="#download">Download</a>
-      </div>
-      <a class="btn" href="#download">Get App</a>
-    </nav>
-  </div>
+<div class="container">
+<nav>
+<a class="brand" href="#home">
+<img src="testora-logo.webp.png" alt="TESTORA Logo">
+<strong>TESTORA</strong>
+</a>
+
+<div class="navlinks">
+<a href="#home">Home</a>
+<a href="#features">Features</a>
+<a href="#how">How It Works</a>
+<a href="#about">About</a>
+<a href="#download">Download</a>
+</div>
+
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.aistudio.studymitra.zkpqe" target="_blank" rel="noopener noreferrer">Get App</a>
+</nav>
+</div>
 </header>
 
 <main>
+
 <section class="hero" id="home">
-  <div class="container hero-grid">
-    <div>
-      <span class="tag">SMART EXAMINATION PLATFORM</span>
-      <h1>Make Exams <span>Smarter.</span><br>Make Learning Better.</h1>
-      <p>
-        TESTORA helps teachers create and manage MCQ tests
-        and gives students a simple way to take exams and
-        check their results.
-      </p>
-      <div class="hero-actions">
-        <a class="btn" href="#download">Explore TESTORA</a>
-        <a class="btn btn-orange" href="#features">Discover Features</a>
-      </div>
-    </div>
-    <div class="hero-art">
-      <img src="testora-logo.webp.png" alt="Original TESTORA Logo">
-      <div class="float-card float-one">✦ Smart Testing</div>
-      <div class="float-card float-two">✓ Teacher & Student</div>
-    </div>
-  </div>
+<div class="container hero-grid">
+<div>
+<span class="tag">SMART EXAMINATION PLATFORM</span>
+<h1>Make Exams <span>Smarter.</span><br>Make Learning Better.</h1>
+<p>
+TESTORA helps teachers create and manage MCQ tests
+and gives students a simple way to take examinations
+and check their results.
+</p>
+<div class="hero-actions">
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.aistudio.studymitra.zkpqe" target="_blank" rel="noopener noreferrer">Download TESTORA</a>
+<a class="btn btn-orange" href="#features">Discover Features</a>
+</div>
+</div>
+
+<div class="hero-art">
+<img src="testora-logo.webp.png" alt="Original TESTORA Logo">
+<div class="float-card float-one">✦ Smart Testing</div>
+<div class="float-card float-two">✓ Teacher & Student</div>
+</div>
+</div>
 </section>
 
 <section class="features" id="features">
-  <div class="container">
-    <div class="section-title">
-      <h2>Everything You Need</h2>
-      <p>A smarter examination experience for teachers and students.</p>
-    </div>
-    <div class="feature-grid">
-      <div class="feature-card">
-        <div class="feature-icon">📝</div>
-        <h3>Create MCQ Tests</h3>
-        <p>Teachers can prepare and organize multiple-choice examinations.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">📄</div>
-        <h3>PDF Question Import</h3>
-        <p>Import question papers from PDF files to simplify test preparation.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🎓</div>
-        <h3>Student Access</h3>
-        <p>Students can connect with their teachers and access available tests.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">⏱️</div>
-        <h3>Online Examinations</h3>
-        <p>Students can attend scheduled tests through the application.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">📊</div>
-        <h3>Test Results</h3>
-        <p>View examination results and access available result reports.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🔔</div>
-        <h3>Notifications</h3>
-        <p>Stay informed about relevant test and examination updates.</p>
-      </div>
-    </div>
-  </div>
+<div class="container">
+<div class="section-title">
+<h2>Everything You Need</h2>
+<p>A smarter examination experience for teachers and students.</p>
+</div>
+
+<div class="feature-grid">
+
+<div class="feature-card">
+<div class="feature-icon">📝</div>
+<h3>Create MCQ Tests</h3>
+<p>Teachers can prepare and organize multiple-choice examinations.</p>
+</div>
+
+<div class="feature-card">
+<div class="feature-icon">📄</div>
+<h3>PDF Question Import</h3>
+<p>Import question papers from PDF files to simplify test preparation.</p>
+</div>
+
+<div class="feature-card">
+<div class="feature-icon">🎓</div>
+<h3>Student Access</h3>
+<p>Students can connect with their teachers and access available tests.</p>
+</div>
+
+<div class="feature-card">
+<div class="feature-icon">⏱️</div>
+<h3>Online Examinations</h3>
+<p>Students can attend scheduled tests through the application.</p>
+</div>
+
+<div class="feature-card">
+<div class="feature-icon">📊</div>
+<h3>Test Results</h3>
+<p>View examination results and access available result reports.</p>
+</div>
+
+<div class="feature-card">
+<div class="feature-icon">🔔</div>
+<h3>Notifications</h3>
+<p>Stay informed about relevant test and examination updates.</p>
+</div>
+
+</div>
+</div>
 </section>
 
 <section id="how">
-  <div class="container">
-    <div class="section-title">
-      <h2>How TESTORA Works</h2>
-      <p>Simple steps for a smoother examination process.</p>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <div class="step-number">1</div>
-        <h3>Teacher Creates a Test</h3>
-        <p>Prepare questions and organize an examination.</p>
-      </div>
-      <div class="step">
-        <div class="step-number">2</div>
-        <h3>Students Join</h3>
-        <p>Students connect with their teacher and access available tests.</p>
-      </div>
-      <div class="step">
-        <div class="step-number">3</div>
-        <h3>Take the Exam</h3>
-        <p>Attend the test and view results when they are released.</p>
-      </div>
-    </div>
-  </div>
+<div class="container">
+<div class="section-title">
+<h2>How TESTORA Works</h2>
+<p>Simple steps for a smoother examination process.</p>
+</div>
+
+<div class="steps">
+<div class="step">
+<div class="step-number">1</div>
+<h3>Teacher Creates a Test</h3>
+<p>Prepare questions and organize an examination.</p>
+</div>
+
+<div class="step">
+<div class="step-number">2</div>
+<h3>Students Connect</h3>
+<p>Students connect with their teacher and access available tests.</p>
+</div>
+
+<div class="step">
+<div class="step-number">3</div>
+<h3>Take the Exam</h3>
+<p>Attend the test and view results when they are released.</p>
+</div>
+</div>
+</div>
 </section>
 
 <section class="audience" id="about">
-  <div class="container">
-    <div class="section-title">
-      <h2>Designed for Education</h2>
-      <p>One platform connecting teachers and students.</p>
-    </div>
-    <div class="audience-grid">
-      <div class="audience-card">
-        <h3>For Teachers 👩‍🏫</h3>
-        <p>
-          Prepare MCQ tests, import PDF questions, schedule
-          examinations and manage student test activities.
-        </p>
-      </div>
-      <div class="audience-card">
-        <h3>For Students 🎓</h3>
-        <p>
-          Connect with teachers, participate in available
-          examinations and access released results.
-        </p>
-      </div>
-    </div>
-  </div>
+<div class="container">
+<div class="section-title">
+<h2>Designed for Education</h2>
+<p>One platform connecting teachers and students.</p>
+</div>
+
+<div class="audience-grid">
+<div class="audience-card">
+<h3>For Teachers 👩‍🏫</h3>
+<p>
+Prepare MCQ tests, import PDF questions, schedule
+examinations and manage student test activities.
+</p>
+</div>
+
+<div class="audience-card">
+<h3>For Students 🎓</h3>
+<p>
+Connect with teachers, participate in available
+examinations and access released results.
+</p>
+</div>
+</div>
+</div>
 </section>
 
 <section class="download" id="download">
-  <div class="container">
-    <h2>Ready to Experience TESTORA?</h2>
-    <p>Discover a smarter way to manage examinations.</p>
-    <a class="btn" href="#download">Google Play – Coming Soon</a>
-  </div>
+<div class="container">
+<h2>Ready to Experience TESTORA?</h2>
+<p>Download TESTORA today from Google Play and discover a smarter way to manage examinations.</p>
+<a class="btn"
+href="https://play.google.com/store/apps/details?id=com.aistudio.studymitra.zkpqe"
+target="_blank"
+rel="noopener noreferrer">
+Download on Google Play
+</a>
+</div>
 </section>
+
 </main>
 
 <footer>
-  <div class="container">
-    <div class="footer-inner">
-      <a href="#home" class="footer-brand">
-        <img src="testora-logo.webp.png" alt="TESTORA">
-        <strong>TESTORA</strong>
-      </a>
-      <div class="footer-links">
-        <a href="#home">Home</a>
-        <a href="#features">Features</a>
-        <a href="#about">About Us</a>
-        <a href="#download">Download</a>
-      </div>
-    </div>
-    <div class="copyright">
-      © 2026 TESTORA. All Rights Reserved.
-    </div>
-  </div>
+<div class="container">
+<div class="footer-inner">
+
+<a href="#home" class="footer-brand">
+<img src="testora-logo.webp.png" alt="TESTORA">
+<strong>TESTORA</strong>
+</a>
+
+<div class="footer-links">
+<a href="#home">Home</a>
+<a href="#features">Features</a>
+<a href="#about">About Us</a>
+<a href="#download">Download App</a>
+</div>
+
+</div>
+
+<div class="copyright">
+© 2026 TESTORA. All Rights Reserved.
+</div>
+</div>
 </footer>
 
 </body>
